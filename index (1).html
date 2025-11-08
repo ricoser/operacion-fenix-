@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Operación Fénix — Cuenta atrás</title>
+  <meta name="description" content="Cuenta atrás oficial hacia el comunicado de Operación Fénix." />
+  <style>
+    :root{
+      --gold1:#ffcf33;
+      --gold2:#ff9a1a;
+      --gold3:#ff6a00;
+      --bg:#000;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+    .stage{position:relative;inline-size:100%;block-size:100%;overflow:hidden;display:grid;place-items:center}
+    svg#phoenix{position:absolute; inset:0; z-index:1}
+    .stroke{fill:none; stroke:url(#goldGrad); stroke-linecap:round; stroke-linejoin:round; filter:url(#glow)}
+    .stroke.base{stroke-width:2}
+    .stroke.thick{stroke-width:3}
+    .stroke.fire{stroke-dasharray:10 16; animation:dash 10s linear infinite}
+    .stroke.pulse{animation:pulse 2.2s ease-in-out infinite}
+    @keyframes dash{to{stroke-dashoffset:-400}}
+    @keyframes pulse{0%,100%{opacity:.78}50%{opacity:1}}
+    .anim{transform-box:fill-box; transform-origin:center}
+    .wingL{animation:wingL 3.2s ease-in-out infinite}
+    .wingR{animation:wingR 3.2s ease-in-out infinite .18s}
+    .bodyPulse{animation:body 3.2s ease-in-out infinite .1s}
+    @keyframes wingL{0%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(3deg) translateY(-8px)}100%{transform:rotate(-2deg) translateY(0)}}
+    @keyframes wingR{0%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-8px)}100%{transform:rotate(2deg) translateY(0)}}
+    @keyframes body{0%{transform:scale(1)}50%{transform:scale(1.035)}100%{transform:scale(1)}}
+    .spark{fill:url(#goldGrad); filter:url(#sparkGlow)}
+    .spark.small{opacity:.7}
+    .spark.big{opacity:.5}
+    svg#padel{position:absolute; inset:0; z-index:0; opacity:.22}
+    .p-stroke{fill:none; stroke:url(#goldGrad); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; filter:url(#glow); stroke-dasharray:8 14; animation:padeldash 18s linear infinite}
+    @keyframes padeldash{to{stroke-dashoffset:-600}}
+    h1{margin:0; font-size:clamp(28px,4.8vw,68px); letter-spacing:.08em; text-transform:uppercase; position:relative; z-index:3}
+    .fx-stroke{color:transparent; -webkit-text-stroke:2px var(--gold1); text-shadow:0 0 8px rgba(255,154,26,.6), 0 0 22px rgba(255,106,0,.35)}
+    .fx-stroke::after{content:attr(data-text); position:absolute; inset:0; background:linear-gradient(90deg,var(--gold3),var(--gold1),var(--gold2),var(--gold3));
+      -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 18px rgba(255,106,0,.45));
+      mix-blend-mode:screen; animation:shimmer 4s linear infinite}
+    @keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+    .count{z-index:3; margin-top:10px; font-variant-numeric:tabular-nums; letter-spacing:.18em; font-size:clamp(18px,3.2vw,36px); text-shadow:0 0 10px rgba(255,154,26,.5)}
+    .vignette{position:absolute; inset:-10%; background:radial-gradient(100% 100% at 50% 58%, rgba(255,154,26,.10), transparent 45%), radial-gradient(110% 110% at 50% 120%, rgba(255,106,0,.08), transparent 55%), radial-gradient(100% 100% at 50% 50%, transparent 55%, rgba(0,0,0,.6) 100%); z-index:2; pointer-events:none}
+  </style>
+</head>
+<body>
+  <main class="stage" role="main" aria-label="Operación Fénix">
+    <svg id="phoenix" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="var(--gold3)"/>
+          <stop offset="0.5" stop-color="var(--gold1)"/>
+          <stop offset="1" stop-color="var(--gold2)"/>
+        </linearGradient>
+      </defs>
+      <!-- Placeholder para el ave fénix animada (SVG ya contenido en documento anterior) -->
+    </svg>
+    <div class="vignette"></div>
+    <div style="position:relative; z-index:3; text-align:center">
+      <h1 class="fx-stroke" data-text="OPERACIÓN FÉNIX">OPERACIÓN FÉNIX</h1>
+      <div id="count" class="count" role="timer" aria-live="polite">00:00:00:00</div>
+    </div>
+  </main>
+  <script>
+    const target = new Date(2025, 10, 12, 0, 0, 0);
+    const el = document.getElementById('count');
+    const pad = n => String(n).padStart(2,'0');
+    function tick(){
+      const now = new Date();
+      let diff = target - now;
+      if(diff <= 0){ el.textContent = '¡ES HOY!'; document.title='🔥 Operación Fénix — Hoy'; return; }
+      const d = Math.floor(diff / 86400000); diff -= d*86400000;
+      const h = Math.floor(diff / 3600000); diff -= h*3600000;
+      const m = Math.floor(diff / 60000); diff -= m*60000;
+      const s = Math.floor(diff / 1000);
+      el.textContent = `${pad(d)}:${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+    tick();
+    setInterval(tick, 250);
+  </script>
+</body>
+</html>
